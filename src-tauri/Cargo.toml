@@ -1,0 +1,23 @@
+[package]
+name = "dns-lens"
+version = "0.1.0"
+description = "Privacy-first desktop DNS activity viewer"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+psl = "2"
+csv = "1"
+serde_json = "1"
+time = { version = "0.3", features = ["parsing", "formatting"] }
+rfd = "0.17"
+
+[target."cfg(windows)".dependencies]
+# Already in the tree via wry; needed to tell WebView2 the page is hidden (main.rs set_page_visible).
+webview2-com = "0.39"
+windows = { version = "0.62.2", features = ["Win32_System_EventLog", "Win32_Foundation", "Win32_System_Threading", "Win32_Security", "Win32_UI_WindowsAndMessaging", "Win32_System_Registry", "Win32_UI_Shell", "Win32_System_SystemInformation"] }

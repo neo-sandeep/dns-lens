@@ -1,0 +1,60 @@
+/* DNS Lens design tokens — canonical values in spec/06-design-inspirations.md. Do not add one-off values elsewhere. */
+:root {
+  color-scheme: light;
+
+  --font-display: "Saira Variable", "Segoe UI Variable Display", system-ui, sans-serif;
+  --font-text: "Inter Variable", "Segoe UI Variable Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-control: 4px;
+  --radius-pill: 999px;
+  --rule-width: 1px;
+  --shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.28);
+  --motion: 120ms ease-out;
+
+  /* Light theme (paper) */
+  --bg: #f2f0eb;
+  --surface: #faf9f6;
+  --surface-2: #e9e6df;
+  --rule: #d3cfc6;
+  --text: #161616;
+  --text-2: #4a4a4a;
+  --text-3: #666666; /* ≥4.5:1 on every light surface incl. surface-2 (Phase 5 contrast check) */
+  --accent: #b23a0e;
+  --accent-fill: #d9481c;
+  --ok: #17744b; /* same */
+  --warn: #8a5a00;
+  --error: #c4262e;
+}
+
+/* Dark theme. `data-theme` is set by src/lib/theme.ts from the user's choice or the Windows setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface-2: #1e1e1e;
+  --rule: #2e2e2e;
+  --text: #ededed;
+  --text-2: #a3a3a3;
+  --text-3: #858585;
+  --accent: #ff5a1f;
+  --accent-fill: #ff5a1f;
+  --ok: #3dd68c;
+  --warn: #f5b544;
+  --error: #ff6369;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms linear;
+  }
+}
